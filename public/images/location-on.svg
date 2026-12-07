@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Location on" clip-path="url(#clip0_0_7)">
+<g id="Vector">
+</g>
+<path id="Vector_2" d="M90 15C60.975 15 37.5 38.475 37.5 67.5C37.5 106.875 90 165 90 165C90 165 142.5 106.875 142.5 67.5C142.5 38.475 119.025 15 90 15ZM52.5 67.5C52.5 46.8 69.3 30 90 30C110.7 30 127.5 46.8 127.5 67.5C127.5 89.1 105.9 121.425 90 141.6C74.4 121.575 52.5 88.875 52.5 67.5Z" fill="#1D154A"/>
+<path id="Vector_3" d="M90 86.25C100.355 86.25 108.75 77.8553 108.75 67.5C108.75 57.1447 100.355 48.75 90 48.75C79.6447 48.75 71.25 57.1447 71.25 67.5C71.25 77.8553 79.6447 86.25 90 86.25Z" fill="#1D154A"/>
+</g>
+<defs>
+<clipPath id="clip0_0_7">
+<rect width="180" height="180" fill="white"/>
+</clipPath>
+</defs>
+</svg>

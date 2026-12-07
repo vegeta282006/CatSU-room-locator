@@ -1,0 +1,47 @@
+{
+  "resources/js/campus-app/assets/images/csu_campus_bg.jpg": {
+    "file": "assets/csu_campus_bg-Mbra6gQZ.jpg",
+    "src": "resources/js/campus-app/assets/images/csu_campus_bg.jpg"
+  },
+  "resources/js/campus-app/assets/images/csu_cict_building_1796457520216.jpg": {
+    "file": "assets/csu_cict_building_1796457520216-C7gpFQ2M.jpg",
+    "src": "resources/js/campus-app/assets/images/csu_cict_building_1796457520216.jpg"
+  },
+  "resources/js/campus-app/assets/images/csu_computer_lab_1796457520865.jpg": {
+    "file": "assets/csu_computer_lab_1796457520865-QmBZ4er7.jpg",
+    "src": "resources/js/campus-app/assets/images/csu_computer_lab_1796457520865.jpg"
+  },
+  "resources/js/campus-app/assets/images/csu_logo.png": {
+    "file": "assets/csu_logo-BtewsLN-.png",
+    "src": "resources/js/campus-app/assets/images/csu_logo.png"
+  },
+  "resources/js/campus-app/assets/images/csu_office_interior_1796457520712.jpg": {
+    "file": "assets/csu_office_interior_1796457520712-CsbHZpBD.jpg",
+    "src": "resources/js/campus-app/assets/images/csu_office_interior_1796457520712.jpg"
+  },
+  "resources/js/campus-app/index.css": {
+    "file": "assets/index-CVk9eRZ6.css",
+    "name": "index",
+    "names": [
+      "index.css"
+    ],
+    "src": "resources/js/campus-app/index.css",
+    "isEntry": true
+  },
+  "resources/js/campus-app/main.tsx": {
+    "file": "assets/main-BysDso0s.js",
+    "name": "main",
+    "src": "resources/js/campus-app/main.tsx",
+    "isEntry": true,
+    "css": [
+      "assets/index-CVk9eRZ6.css"
+    ],
+    "assets": [
+      "assets/csu_campus_bg-Mbra6gQZ.jpg",
+      "assets/csu_cict_building_1796457520216-C7gpFQ2M.jpg",
+      "assets/csu_computer_lab_1796457520865-QmBZ4er7.jpg",
+      "assets/csu_office_interior_1796457520712-CsbHZpBD.jpg",
+      "assets/csu_logo-BtewsLN-.png"
+    ]
+  }
+}

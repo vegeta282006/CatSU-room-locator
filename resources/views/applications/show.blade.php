@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Application Details')
+@section('heading','Leave Application Details')
+@section('action')<a href="{{ route('applications.index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Back to List</a>@endsection
+@section('content')<div class="row"><div class="col-lg-9"><div class="card content-card"><div class="card-header d-flex justify-content-between align-items-center"><h3 class="card-title fw-semibold">Application Information</h3>@include('partials.status',['status'=>$application->status])</div><div class="card-body">@include('partials.details')</div>@if($application->status==='pending')<div class="card-footer d-flex flex-wrap gap-2"><a class="btn btn-primary" href="{{ route('applications.edit',$application) }}"><i class="bi bi-pencil-square me-1"></i> Edit Application</a><form method="POST" action="{{ route('applications.destroy',$application) }}" onsubmit="return confirm('Delete this pending leave application? This cannot be undone.')">@csrf @method('DELETE')<button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i> Delete</button></form></div>@endif</div></div></div>@endsection

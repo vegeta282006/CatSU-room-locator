@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 775 960 166" preserveAspectRatio="none">
+  <!-- Yellow band: its lower edge is shared exactly with the navy shape -->
+  <path fill="#FCD603" d="
+    M 0 775
+    C 92 800, 196 839, 309 870
+    C 430 887, 560 899, 699 914
+    C 770 920, 850 929, 960 936
+    L 960 941
+    C 850 929, 770 920, 699 914
+    C 560 899, 430 887, 309 879
+    C 196 857, 92 824, 0 803
+    Z"/>
+  <!-- Navy starts on the exact same curve; slight overlap prevents an antialias hairline -->
+  <path fill="#0B1E55" d="
+    M 0 802.5
+    C 92 823.5, 196 856.5, 309 878.5
+    C 430 886.5, 560 898.5, 699 913.5
+    C 770 919.5, 850 928.5, 960 940.5
+    L 960 941
+    L 0 941
+    Z"/>
+</svg>
