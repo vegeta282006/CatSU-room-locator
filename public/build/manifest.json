@@ -20,7 +20,7 @@
     "src": "resources/js/campus-app/assets/images/csu_office_interior_1796457520712.jpg"
   },
   "resources/js/campus-app/index.css": {
-    "file": "assets/index-CVk9eRZ6.css",
+    "file": "assets/index-9ieqIOp2.css",
     "name": "index",
     "names": [
       "index.css"
@@ -29,12 +29,12 @@
     "isEntry": true
   },
   "resources/js/campus-app/main.tsx": {
-    "file": "assets/main-BysDso0s.js",
+    "file": "assets/main-DZ1KdErC.js",
     "name": "main",
     "src": "resources/js/campus-app/main.tsx",
     "isEntry": true,
     "css": [
-      "assets/index-CVk9eRZ6.css"
+      "assets/index-9ieqIOp2.css"
     ],
     "assets": [
       "assets/csu_campus_bg-Mbra6gQZ.jpg",

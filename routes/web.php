@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LeaveApplicationController;
@@ -7,7 +7,7 @@ use App\Http\Controllers\LeaveTypeController;
 use App\Http\Controllers\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome');
+Route::view('/', 'campus');
 Route::view('/home', 'room-dashboard')->name('room-dashboard');
 Route::middleware('guest')->group(function () {
     Route::get('/login',[AuthController::class,'showLogin'])->name('login');
