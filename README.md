@@ -1,138 +1,180 @@
-# LeaveFlow — Student Project Template (Laravel 13)
+# CatSU Room Locator
 
-This is a **functional application template with an empty database**, intended for classroom projects. The process and user interfaces are supplied, but **no real records, demo users, leave categories, or pre-approved requests are supplied**. Each student creates their own database and enters their own information.
+## Project Description
 
-## What is already built?
+A web-based campus navigation and room directory application for Catanduanes State University (CatSU) that helps students, visitors, and guests search for classrooms, offices, and facilities, filter rooms by building, floor, and type, view campus map routes, and lets administrators manage directory room entries.
 
-- Login and logout with session authentication
-- Two roles: `admin` and `employee`
-- AdminLTE-inspired Bootstrap 5 layout, menu, statistics, forms and tables
-- Administrator: user account CRUD, leave type CRUD, review pending requests and approve/reject
-- Employee: submit, view, edit and delete **own pending** requests
-- Validation, role restrictions, CSRF protection and Eloquent relationships
-- Dashboard statistics and status filters
-- A one-time interactive command to create the first administrator
-- PHPUnit feature tests
+## Developers
 
-## System workflow
+- [Danoel T. Tabirara — Full-Stack Developer]
+- [Jezza Mae V. Tarrago — Frontend Developer]
+- [Eugene Ivan Morales — UI/UX Designer & Map Data]
+- [Mark Tellerva — Backend Developer]
+Course: CC106 | Program/Year/Block: [BSIS/3/E]
 
-1. Student creates an empty MySQL database.
-2. Student runs the migrations to create the tables.
-3. Student runs `php artisan leaveflow:setup` to create **their own administrator**.
-4. Admin signs in and creates **their own leave types**.
-5. Admin creates **their own employee accounts**, with original names and passwords.
-6. Employee signs in and submits **their own leave applications**.
-7. Admin reviews requests, approves or rejects them with remarks.
-8. Employee signs in to view the results.
+## Features
+
+- Guest access and admin authentication (including email/password login and a 1-click demo admin access option)
+- Create, read, update, and delete campus room directory records (`+ Add Room`, edit room entries, and delete rooms in Admin Directory Management)
+- Instant search bar with quick matches and multi-criteria filtering by building, floor, and room type (`Room`, `Laboratory`, `Office`, `Lecture Hall`, `Library`)
+- Interactive campus map with building selection, route visualization, building statistics, and floor directories
 
 ## Requirements
 
-- PHP 8.3+ and Composer compatible with Laravel 13 (PHP 8.4 through Herd is fine)
-- MySQL 8+ / MariaDB compatible with Laravel's database requirements, e.g. XAMPP MySQL/MariaDB
-- PHP extensions required by Laravel and MySQL PDO driver
-- Internet connection to load Bootstrap 5, AdminLTE and icons from CDNs (or replace with local assets)
+- PHP 8.4.27 or newer, subject to `composer.json` requirements
+- Composer 2
+- MySQL or compatible database supported by the project
+- Node.js and npm compatible with `package.json` (if frontend assets require them)
+- Git
+- Laravel Herd (optional) or another compatible PHP environment
 
-This package supplies application source **not** the `vendor/` dependencies. `composer install` downloads Laravel dependencies. There is no frontend build step and Node.js is not required for the CDN version.
+## Local Installation
 
-## Windows / Laravel Herd + XAMPP setup
+### 1. Clone the repository
 
-1. Extract the ZIP into a student project directory, e.g. `C:\Users\Student\Herd\leaveflow-student` (use a path of your choice).
-2. Open that directory in VS Code, launch PowerShell terminal.
-3. Run:
+```bash
+git clone [https://github.com/USERNAME/REPOSITORY-NAME.git](https://github.com/USERNAME/REPOSITORY-NAME.git)
+cd REPOSITORY-NAME
 
-   ```powershell
-   composer install
-   Copy-Item .env.example .env
-   php artisan key:generate
-   ```
+Replace the placeholders with the actual repository details.
 
-4. In XAMPP, start MySQL/MariaDB. In phpMyAdmin, create a new **empty** database, e.g. `leaveflow_juan`. Do not import SQL files.
-5. Edit `.env`:
+### 2. Install PHP dependencies
 
-   ```ini
-   APP_NAME=LeaveFlow
-   APP_ENV=local
-   APP_DEBUG=true
-   APP_URL=http://127.0.0.1:8000
-
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=leaveflow_juan
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-
-   Use **your own** actual MySQL credentials. Database names must be unique to each student's installation. If `.env` is already present, edit it instead of overwriting it.
-6. Run:
-
-   ```powershell
-   php artisan config:clear
-   php artisan migrate
-   php artisan leaveflow:setup
-   php artisan serve
-   ```
-
-7. Open `http://127.0.0.1:8000/login`, using the email and password **you created** in step 6.
-8. Set up leave types and employees using the Administrator navigation. Log out and log in as an employee to submit requests.
-
-When using Laravel Herd's automatically assigned `*.test` site instead of `artisan serve`, open your Herd URL and adjust `APP_URL` to match. Do not run two local web servers unnecessarily.
-
-**Important:** `php artisan db:seed` intentionally inserts *nothing*. Do not run `migrate:fresh` after entering data because it deletes tables and all records.
-
-## Student tasks / evidence of work
-
-- Create a personally named database; screenshot phpMyAdmin tables following migration.
-- Use the setup command and record the administrator's name and login email (do **not** submit passwords).
-- Add at least 3 meaningful leave types via the app; screenshot leave type listing.
-- Add at least 2 employee accounts via the app; screenshot user management.
-- Each employee submits at least 2 requests with distinct dates/reasons.
-- Demonstrate employee update and delete on a pending application.
-- Demonstrate approval and rejection by the administrator; include rejection remarks.
-- Demonstrate that reviewed applications cannot be updated or deleted by employees.
-- Submit screenshots plus a short explanation of routes, validation, models, and role middleware.
-
-### Suggested submission contents
-
-`README-STUDENT.md` (student information, project title, setup instructions, screenshots and key learnings), SQL database export of the **student-created test data** (optional if required by your instructor), and their customized Laravel source. **Never submit `.env`, passwords, `vendor/`, or real personnel information.** Use synthetic records rather than actual student or employee personal data.
-
-## Main database entities
-
-`users` (name, email, hashed password, role); `leave_types` (name, description); `leave_applications` (employee, type, date range, reason, status, reviewer, remarks, reviewed date). Database tables are created by migrations, not manually built column by column. Students independently populate the tables via the application.
-
-## URLs and role behavior
-
-| URL | Role | Purpose |
-|---|---|---|
-| `/login` | Guest | Sign in |
-| `/dashboard` | Both | Role-specific dashboard |
-| `/applications` | Employee | Own leave requests; CRUD |
-| `/admin/reviews` | Admin | Review and decide applications |
-| `/admin/types` | Admin | Leave type CRUD |
-| `/admin/users` | Admin | User account CRUD |
-
-Pending applications can be edited/deleted by their own employee. After approval/rejection, requests become read-only for that employee. An administrator cannot approve/reject a request twice. Accounts with historical leave applications cannot be deleted. The last admin account cannot be removed or demoted.
-
-## Testing
-
-After running `composer install`, create a separate SQLite or MySQL test environment and run:
-
-```powershell
-php artisan test
+```bash
+composer install
 ```
 
-The included `phpunit.xml` uses SQLite in-memory for automated tests; ensure PHP `pdo_sqlite` is enabled if using it. Automated tests create their own sample objects in their isolated test database; **they do not seed the student's main database**.
+### 3. Create the environment configuration
 
-## Notes for instructors
+Windows PowerShell:
 
-This is a complete *practice* workflow, not a payroll/HRIS product. It does not calculate annual leave credits, include multi-level approvers, send emails, enforce company-specific leave policies, or prevent employee requests from overlapping. Optional projects: add a leave credit balance, search by leave type, export reports, add departments, or require supporting documents.
+```powershell
+Copy-Item .env.example .env
+```
+
+Windows Command Prompt:
+
+```cmd
+copy .env.example .env
+```
+
+macOS/Linux:
+
+```bash
+cp .env.example .env
+```
+
+### 4. Generate the application key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Configure the database
+
+Start MySQL using your local database service (for example, XAMPP). Create an empty database named `project_db` using phpMyAdmin or another MySQL client. Edit `.env`:
+
+```dotenv
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=leave_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Use your actual local credentials and port. The blank password is only an example for a local development environment. Set APP_URL to your Herd site URL if using Herd.
+
+### 6. Initialize the database
+
+For projects using complete migrations:
+
+```bash
+php artisan migrate
+```
+
+If the project includes working seeders, run:
+
+```bash
+php artisan db:seed
+```
+
+For projects using an SQL dump instead, import the documented sanitized SQL file into the empty database using phpMyAdmin. Do not also run migrations that create the same tables. Developers must specify the actual supported method and remove the unused alternative.
+
+### 7. Install frontend dependencies and build assets
+
+If the project uses npm and Vite:
+
+```bash
+npm install
+npm run build
+```
+
+If a committed package-lock.json is available, `npm ci` may be used instead of `npm install`. For live frontend development, run `npm run dev` in a separate terminal instead of building assets.
+
+### 8. Create the storage link (if required)
+
+```bash
+php artisan storage:link
+```
+
+Required only if the application serves files from the public storage disk.
+
+### 9. Run the application
+
+```bash
+php artisan serve
+```
+
+Open http://localhost:8000 in your browser. Keep the terminal running.
+
+Alternatively, if using Laravel Herd, park or link the project in Herd and open the assigned `.test` URL. Running `php artisan serve` is not necessary when Herd is serving the application.
+
+## Test Accounts
+
+- **Guest:** Select **Continue** to browse rooms and the campus map without signing in.
+- **Admin:** Open **Admin Login** and sign in with `admin@catsu.edu.ph` and the local password from your seeder (or use **1-Click Demo Admin Access**).
+
+## Screenshots
+
+[Replace these paths with actual screenshots committed to the repository.]
+
+![Login page] ![alt text](image.png)
+![Dashboard] ![alt text](image-3.png)
+![Record listing] ![alt text](image-2.png)
 
 ## Troubleshooting
 
-- `could not find driver`: enable `pdo_mysql` for MySQL or `pdo_sqlite` for tests, then restart PHP.
-- `Access denied for user`: check `.env` database username/password.
-- `Unknown database`: create the database in phpMyAdmin before running migrations.
-- `No application encryption key`: run `php artisan key:generate`.
-- `Class ... not found`: run `composer dump-autoload`.
-- 403: this route is restricted to the other role or to the application's owner.
-- Blank screens or missing styles: verify network access to the CDN URLs; `APP_DEBUG=true` should only be used locally.
+| Problem                           | Solution                                                                         |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| Missing vendor/autoload.php       | Run composer install.                                                            |
+| No application encryption key     | Create .env and run php artisan key:generate.                                    |
+| Database connection refused       | Start MySQL and verify host and port.                                            |
+| Access denied for database user   | Check local database credentials.                                                |
+| Unknown database                  | Create the database named in .env.                                               |
+| Table not found                   | Complete the documented database initialization.                                 |
+| Vite manifest not found           | Run npm install and npm run build, if using Vite.                                |
+| Configuration changes not applied | Run php artisan config:clear.                                                    |
+| Internal server error             | Inspect storage/logs/laravel.log locally; do not publish sensitive log contents. |
+
+## Verification
+
+After installation, verify login (if implemented), create a sample record, view it, update it, delete it, and confirm that validation and access restrictions work.
+
+## Known Limitations
+
+- The room count on the home screen's Overview card sometimes shows `0` even when rooms are already in the directory.
+- A few sample or test entries (like `ITEM 1`) can still show up in search or the admin list.
+- Some buildings on the campus map don't have complete room, floor, or distance info yet.
+- The map routes are simple visual guides from the flagpole, not real-time GPS or indoor floor plans.
+- You might see a quick blank flash when switching pages or leaving admin mode.
+
+## Acknowledgments
+
+- **Laravel** for the backend.
+- **React**, **Vite**, and **Tailwind CSS** for the frontend.
+- **Lucide Icons** and **Google Fonts** for icons and fonts.
+- **Catanduanes State University (CatSU)** building and room references.
