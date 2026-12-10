@@ -10,6 +10,7 @@ A web-based campus navigation and room directory application for Catanduanes Sta
 - [Jezza Mae V. Tarrago — Frontend Developer]
 - [Eugene Ivan Morales — UI/UX Designer & Map Data]
 - [Mark Tellerva — Backend Developer]
+
 Course: CC106 | Program/Year/Block: [BSIS/3/E]
 
 ## Features
